@@ -6,16 +6,8 @@ import clsx from "clsx";
 
 const links = [
   {
-    name: "Home",
-    href: "/",
-  },
-  {
-    name: "Classes",
-    href: "/classes",
-  },
-  {
-    name: "Community",
-    href: "/forum",
+    name: "Donation Requests",
+    href: "/donation-requests",
   },
 ];
 
@@ -29,9 +21,9 @@ export default function NavLinks({ mobile = false }) {
           key={link.href}
           href={link.href}
           className={clsx(
-            "font-medium transition hover:text-blue-600",
+            "font-medium transition hover:text-[#C62828]",
             pathname === link.href
-              ? "text-blue-600"
+              ? "text-[#C62828]"
               : "text-gray-700",
             mobile && "py-2"
           )}

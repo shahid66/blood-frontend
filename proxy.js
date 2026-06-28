@@ -41,7 +41,7 @@ export async function proxy(request) {
 
   // Redirect authenticated users away from login/register
   if (session && (pathname === "/login" || pathname === "/register")) {
-    return NextResponse.redirect(new URL("/dashboard/member", request.url));
+    return NextResponse.redirect(new URL("/dashboard/donor", request.url));
   }
 
   return NextResponse.next();

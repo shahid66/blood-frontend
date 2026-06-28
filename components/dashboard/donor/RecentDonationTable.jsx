@@ -8,6 +8,7 @@ import {
   CheckCircle,
   XCircle,
 } from "lucide-react";
+import { useState } from "react";
 
 export default function RecentDonationTable({
   requests,
@@ -145,13 +146,13 @@ const [selectedId, setSelectedId] =
 
                 <td className="px-5 py-4">
                   {getStatusBadge(
-                    request.status
+                    request.donationStatus
                   )}
                 </td>
 
                 <td className="px-5 py-4">
 
-                  {request.status ===
+                  {request.donationStatus ===
                   "inprogress" ? (
                     <>
                       <p>
@@ -179,7 +180,7 @@ const [selectedId, setSelectedId] =
                   <div className="flex flex-wrap items-center justify-center gap-2">
 
                     <Link
-                      href={`/dashboard/donor/donation-requests/${request._id}`}
+                      href={`/dashboard/donor/my-donation-requests/${request._id}`}
                       className="rounded-lg bg-blue-500 p-2 text-white hover:bg-blue-600"
                     >
                       <Eye size={16} />
@@ -192,13 +193,9 @@ const [selectedId, setSelectedId] =
                       <Pencil size={16} />
                     </Link>
 
-                    <button
-                      className="rounded-lg bg-red-500 p-2 text-white hover:bg-red-600"
-                    >
-                      <Trash2 size={16} />
-                    </button>
+                  
 
-                    {request.status ===
+                    {request.donationStatus ===
                       "inprogress" && (
                       <>
                         <button
@@ -209,13 +206,7 @@ const [selectedId, setSelectedId] =
                           />
                         </button>
 
-                        <button
-                          className="rounded-lg bg-orange-500 p-2 text-white hover:bg-orange-600"
-                        >
-                          <XCircle
-                            size={16}
-                          />
-                        </button>
+                     
                       </>
                     )}
 

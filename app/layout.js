@@ -12,13 +12,13 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  title: "FitNova",
-  description: "Fitness & Gym Management Platform",
+  title: "BloodBond",
+  description: "Save Lives. Be a Hero.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <body className={poppins.className}>
       
 

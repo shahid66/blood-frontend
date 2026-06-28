@@ -1,59 +1,67 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+
 import WelcomeCard from "@/components/dashboard/donor/WelcomeCard";
 import RecentDonationTable from "@/components/dashboard/donor/RecentDonationTable";
 
-const recentRequests = [
-  {
-    _id: "1",
-    recipientName: "Rahim Uddin",
-    recipientDistrict: "Dhaka",
-    recipientUpazila: "Savar",
-    donationDate: "2026-06-28",
-    donationTime: "10:00 AM",
-    bloodGroup: "A+",
-    status: "pending",
-    donorName: "",
-    donorEmail: "",
-  },
-  {
-    _id: "2",
-    recipientName: "Karim Hasan",
-    recipientDistrict: "Gazipur",
-    recipientUpazila: "Sreepur",
-    donationDate: "2026-07-01",
-    donationTime: "02:00 PM",
-    bloodGroup: "O+",
-    status: "inprogress",
-    donorName: "Shahid",
-    donorEmail: "shahid@gmail.com",
-  },
-  {
-    _id: "3",
-    recipientName: "Nayeem",
-    recipientDistrict: "Khulna",
-    recipientUpazila: "Sonadanga",
-    donationDate: "2026-07-05",
-    donationTime: "11:30 AM",
-    bloodGroup: "B-",
-    status: "done",
-    donorName: "Shahid",
-    donorEmail: "shahid@gmail.com",
-  },
-];
+import { useSession } from "@/lib/auth-client";
+import {getRecentDonations,
+} from "@/services/donations.service";
 
 export default function DonorDashboardPage() {
-  const user = {
-    name: "Shahid",
+  const { data: session } = useSession();
+  console.log("user id",session.user.id);
+
+  const [recentRequests, setRecentRequests] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (session?.user?.id) {
+      fetchRecentRequests();
+    }
+  }, [session]);
+
+const fetchRecentRequests =
+  async () => {
+    try {
+      const res =
+        await getRecentDonations(
+          session.user.id
+        );
+        console.log("res.data",res.data);
+
+      setRecentRequests(
+        res.data
+      );
+    } catch (error) {
+      toast.error(
+        "Failed to load donation requests"
+      );
+    } finally {
+      setLoading(false);
+    }
   };
+  console.log("recentRequests", recentRequests);
+
+  if (loading) {
+    return (
+      <div className="py-20 text-center">
+        Loading...
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8">
+      <WelcomeCard user={session?.user} />
 
-      <WelcomeCard user={user} />
-
-      <RecentDonationTable
-        requests={recentRequests}
-      />
-
+      {recentRequests.length > 0 && (
+        <RecentDonationTable
+          requests={recentRequests}
+        />
+      )}
     </div>
   );
 }

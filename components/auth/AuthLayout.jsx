@@ -10,7 +10,7 @@ export default function AuthLayout({
         {left}
       </div>
 
-      <div className="flex items-center justify-center p-6 bg-gray-50 dark:bg-gray-950">
+      <div className="flex items-center justify-center p-6 bg-gray-50">
         <div className="w-full max-w-md">
           {right}
         </div>
